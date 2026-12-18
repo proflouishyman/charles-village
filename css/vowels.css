@@ -1,0 +1,33 @@
+/* Vowel Swap (screens/vowels.js): picture, the word with its vowel blanked, vowel blocks (levels 1-4) or word cards (level 5), and the
+   keyword cue after a wrong tap. No red, no timers. */
+.vs-prompt { min-height: 44px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 38px; font-weight: 700; text-shadow: 2px 2px 0 rgba(0,0,0,.45); text-align: center; }
+.vs-next { font-size: 30px; padding: 4px 44px; }
+.vs-board { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.vs-board:empty { display: none; }
+.vs-pic { padding: 6px 20px; }
+.vs-act { display: flex; align-items: center; justify-content: center; }
+.vs-tray { min-height: 44px; }
+
+.vs-word { display: inline-flex; align-items: flex-end; font-weight: 700; color: var(--ink); line-height: 1; }
+.vs-l { display: inline-block; padding: 0 .02em; }
+.vs-blank { width: .62em; height: .86em; margin: 0 .05em; background: rgba(0,0,0,.12); box-shadow: inset 0 -.07em 0 var(--ink); }
+.vs-line { padding: 10px 44px 6px; background: var(--paper); box-shadow: inset -6px -6px 0 #d8ccb0, 0 0 0 5px var(--ink); font-size: clamp(56px, 10vh, 88px); }
+.vs-word.vs-snap .vs-l { animation: vs-pop .6s ease-out; }
+@keyframes vs-pop { 0% { transform: scale(1.35); color: #2f62d0; } 100% { transform: none; } }
+
+.vs-choices { display: flex; gap: 36px; justify-content: center; min-height: 20px; }
+.vs-choices:empty { display: none; }
+.vs-block { min-width: 130px; padding: 4px 30px; font-size: 64px; background: #7fb0f0; color: var(--ink); box-shadow: inset -6px -6px 0 #4f81c9, inset 4px 4px 0 #b8d4f8, 0 0 0 4px var(--ink); text-shadow: none; }
+.vs-card { min-width: 190px; padding: 8px 34px; font-size: clamp(48px, 9vh, 72px); background: var(--paper); color: var(--ink); box-shadow: inset -6px -6px 0 #d8ccb0, 0 0 0 5px var(--ink); text-shadow: none; }
+.vs-block.armed, .vs-card.armed { cursor: pointer; }
+.vs-block.armed:hover, .vs-card.armed:hover { filter: brightness(1.1); }
+.vs-block.tried, .vs-card.tried { opacity: .45; }
+.vs-block.wiggle, .vs-card.wiggle { animation: vs-wiggle .4s ease-in-out; }
+@keyframes vs-wiggle { 0%, 100% { transform: none; } 25% { transform: translateX(-7px) rotate(-2deg); } 75% { transform: translateX(7px) rotate(2deg); } }
+.vs-card.snapped { background: #fff3a8; }
+
+/* The keyword cue: a fixed-height slot so a cue appearing never moves the blocks. */
+.vs-cue { display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 84px; }
+.vs-cue:empty::before { content: ""; }
+.vs-cue-pic { padding: 4px 12px; }
+.vs-cue-line { color: #fff; font-size: 32px; font-weight: 700; text-shadow: 2px 2px 0 rgba(0,0,0,.45); }

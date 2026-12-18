@@ -1,0 +1,56 @@
+/* Hidden Zeros (screens/place.js): number signs stacked right-aligned, front sign hides the zeros behind it. No red, no timers.
+   Place colours: hundreds purple, tens blue, ones orange (same blue/orange as Minecart Math blocks). */
+.pl-prompt { min-height: 56px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 44px; font-weight: 700; text-shadow: 2px 2px 0 rgba(0,0,0,.45); text-align: center; }
+.pl-hint { min-height: 34px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px; font-weight: 700; text-shadow: 2px 2px 0 rgba(0,0,0,.45); text-align: center; }
+.pl-next { font-size: 30px; padding: 6px 44px; }
+
+.pl-board { display: flex; align-items: center; justify-content: center; gap: 48px; max-width: 100%; }
+.pl-right { display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 0; }
+
+/* The stack: signs are absolutely placed, right edges aligned. Digit cells are fixed-width so signs line up column for
+   column; the sign has padding only on the right so a front sign's left edge falls exactly on a column boundary. */
+.pl-stack { --dw: 46px; --pr: 14px; position: relative; width: calc(var(--cols, 3) * var(--dw) + var(--pr) + 12px); margin: 0; padding: 0; background: none; border: 0; cursor: default; pointer-events: none; flex: none; }
+.pl-stack.armed { pointer-events: auto; cursor: pointer; }
+.pl-stack.invite { animation: pl-glow 1.4s ease-in-out infinite; }
+.pl-sign { --dw: 46px; --pr: 14px; box-sizing: border-box; display: flex; align-items: center; height: 80px; width: calc(var(--n) * var(--dw) + var(--pr)); padding: 0 var(--pr) 0 0; font-size: 74px; font-weight: 700; line-height: 80px; color: var(--ink); background: var(--sign-c); border: 0; box-shadow: 0 0 0 4px #5f3b1a, inset -5px -5px 0 rgba(0,0,0,.18), inset 4px 4px 0 rgba(255,255,255,.35); }
+.pl-d { display: block; width: var(--dw); text-align: center; flex: none; }
+.pl-h { --sign-c: #c9a6f2; }
+.pl-t { --sign-c: #8fb8f5; }
+.pl-o { --sign-c: #f8b667; }
+.pl-stack .pl-sign { position: absolute; right: 12px; transition: top .5s ease-in-out; }
+/* A front sign casts a shadow onto the sign behind it, so the signs read as standing one in front of another. */
+.pl-stack .pl-sign.pl-front { filter: drop-shadow(-7px 3px 0 rgba(0,0,0,.35)); }
+.pl-stack .pl-sign.enter { animation: pl-slide .5s ease-out; }
+@keyframes pl-slide { 0% { transform: translateX(-150px); opacity: .2; } 100% { transform: none; opacity: 1; } }
+@keyframes pl-glow { 0%, 100% { filter: drop-shadow(0 0 0 #ffd23a); } 50% { filter: drop-shadow(0 0 12px #ffd23a); } }
+.pl-stack.armed:not(.fanned) .pl-sign:last-child { box-shadow: 0 0 0 4px #ffd23a, inset -5px -5px 0 rgba(0,0,0,.18), inset 4px 4px 0 rgba(255,255,255,.35); }
+
+/* Tray of signs (build) and choice buttons (read). */
+.pl-trayrow, .pl-choicerow { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; justify-content: center; }
+.pl-trayrow .pl-sign { cursor: pointer; }
+.pl-trayrow .pl-sign.used { visibility: hidden; pointer-events: none; }
+.pl-sign.armed:hover { filter: brightness(1.08); }
+.pl-choice { font-size: 56px; font-weight: 700; padding: 6px 30px; min-width: 130px; color: var(--ink); background: var(--paper); border: 0; box-shadow: inset -4px -4px 0 #d8ccb0, 0 0 0 4px var(--ink); cursor: pointer; }
+.pl-choice.armed:hover { background: #fff3a8; }
+.pl-choice.tried { opacity: .5; }
+
+/* Amounts under/beside the signs: hundreds slab (10x10 small blocks, drawn as one gradient grid), tens rows, loose ones. */
+.pl-amounts { display: flex; align-items: flex-end; justify-content: center; gap: 22px; min-height: 64px; }
+.pl-am { display: flex; gap: 6px; align-items: flex-end; }
+.pl-am-h { flex-wrap: wrap; max-width: 440px; }
+.pl-am-t { flex-direction: column; align-items: flex-start; gap: 2px; }
+.pl-am-o { flex-wrap: wrap; width: 78px; gap: 3px; }
+.pl-slab { width: 60px; height: 60px; background-color: #8b5fc9; background-image: linear-gradient(#c9a6f2 1px, transparent 1px), linear-gradient(90deg, #c9a6f2 1px, transparent 1px); background-size: 6px 6px; box-shadow: 0 0 0 2px var(--ink); }
+.pl-rowten { display: flex; gap: 2px; }
+.pl-b { width: 16px; height: 16px; flex: none; }
+.pl-b-t { background: #3a6fd8; box-shadow: inset -3px -3px 0 #2646a0, inset 2px 2px 0 #7da6f0, 0 0 0 1px var(--ink); }
+.pl-b-o { background: #f08a24; box-shadow: inset -3px -3px 0 #b8631a, inset 2px 2px 0 #f8b667, 0 0 0 1px var(--ink); }
+
+/* The peek sum and the final sentence. */
+.pl-expr { display: flex; align-items: center; justify-content: center; min-height: 74px; padding: 2px 24px; font-size: 56px; font-weight: 700; line-height: 1.15; max-width: 100%; visibility: hidden; position: relative; }
+.pl-expr:empty { visibility: hidden; }
+.pl-expr.peek, .pl-expr.sentence { visibility: visible; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 6px var(--ink), inset 0 0 0 5px #d8ccb0; }
+.pl-seg { white-space: nowrap; }
+.pl-tray { min-height: 44px; }
+.pl-sign.wiggle, .pl-choice.wiggle { animation: pl-wiggle .4s ease-in-out; }
+@keyframes pl-wiggle { 0%, 100% { transform: none; } 25% { transform: translateX(-7px) rotate(-2deg); } 75% { transform: translateX(7px) rotate(2deg); } }

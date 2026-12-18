@@ -1,0 +1,29 @@
+/* Blend Builder (screens/blend.js): picture, the word with its blend blanked, three blend blocks. No red, no timers. */
+.bb-prompt { min-height: 44px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 38px; font-weight: 700; text-shadow: 2px 2px 0 rgba(0,0,0,.45); text-align: center; }
+.bb-hint { min-height: 30px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px; font-weight: 700; text-shadow: 2px 2px 0 rgba(0,0,0,.45); text-align: center; }
+.bb-hint:empty { display: none; }
+.bb-next { font-size: 30px; padding: 4px 44px; }
+.bb-board { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.bb-pic { padding: 6px 20px; }
+.bb-act { display: flex; align-items: center; justify-content: center; }
+.bb-tray { min-height: 44px; }
+
+.bb-word { display: inline-flex; align-items: flex-end; font-weight: 700; color: var(--ink); line-height: 1; }
+.bb-l { display: inline-block; padding: 0 .02em; }
+.bb-blank { width: .62em; height: .86em; margin: 0 .05em; background: rgba(0,0,0,.12); box-shadow: inset 0 -.07em 0 var(--ink); }
+.bb-line { padding: 10px 44px 6px; background: var(--paper); box-shadow: inset -6px -6px 0 #d8ccb0, 0 0 0 5px var(--ink); font-size: clamp(56px, 10vh, 88px); }
+.bb-hi .bb-l { color: #2f62d0; }
+.bb-word.bb-snap .bb-l { animation: bb-pop .6s ease-out; }
+@keyframes bb-pop { 0% { transform: scale(1.35); color: #2f62d0; } 100% { transform: none; } }
+
+.bb-choices { display: flex; gap: 36px; justify-content: center; min-height: 20px; }
+.bb-choices:empty { display: none; }
+.bb-block { min-width: 150px; padding: 4px 30px; font-size: 64px; background: #7fb0f0; color: var(--ink); box-shadow: inset -6px -6px 0 #4f81c9, inset 4px 4px 0 #b8d4f8, 0 0 0 4px var(--ink); text-shadow: none; }
+.bb-block.armed { cursor: pointer; }
+.bb-block.armed:hover { filter: brightness(1.1); }
+.bb-block.tried { opacity: .45; }
+.bb-block.wiggle { animation: bb-wiggle .4s ease-in-out; }
+@keyframes bb-wiggle { 0%, 100% { transform: none; } 25% { transform: translateX(-7px) rotate(-2deg); } 75% { transform: translateX(7px) rotate(2deg); } }
+
+.bb-expr { display: none; align-items: center; justify-content: center; gap: .35em; min-height: 60px; padding: 2px 28px; font-size: 44px; font-weight: 700; position: relative; }
+.bb-expr.sentence { display: flex; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 6px var(--ink), inset 0 0 0 5px #d8ccb0; }

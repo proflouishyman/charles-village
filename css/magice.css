@@ -1,0 +1,52 @@
+/* Magic E (screens/magice.js): word cards, the big word with a colour-coded vowel, the glowing E block. No red, no timers.
+   Short vowel = orange with a breve (bowl) mark; long vowel = blue with a macron (bar) mark; the magic E = purple. */
+.me-prompt { min-height: 56px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 40px; font-weight: 700; text-shadow: 2px 2px 0 rgba(0,0,0,.45); text-align: center; }
+.me-hint { min-height: 34px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px; font-weight: 700; text-shadow: 2px 2px 0 rgba(0,0,0,.45); text-align: center; }
+.me-hint:empty { display: none; }
+.me-next { font-size: 30px; padding: 4px 44px; }
+.me-board { display: flex; align-items: center; justify-content: center; min-height: 150px; max-width: 100%; }
+.me-act { display: flex; align-items: center; justify-content: center; }
+.me-tray { min-height: 44px; }
+
+.me-word { display: inline-flex; align-items: flex-end; font-weight: 700; color: var(--ink); line-height: 1; }
+.me-l { position: relative; display: inline-block; padding: 0 .02em; }
+.me-v.me-short { color: #e0720f; }
+.me-v.me-long { color: #2f62d0; }
+.me-e { color: #8b5fc9; }
+/* The mark over the vowel: a bowl (breve) for short, a bar (macron) for long. */
+.me-v.me-short::before, .me-v.me-long::before { content: ""; position: absolute; left: 50%; top: -.16em; width: .4em; transform: translateX(-50%); }
+.me-v.me-short::before { height: .11em; border: .06em solid currentColor; border-top: 0; border-radius: 0 0 .5em .5em; }
+.me-v.me-long::before { height: .06em; background: currentColor; }
+
+.me-cards { display: flex; gap: 48px; flex-wrap: wrap; justify-content: center; align-items: stretch; }
+.me-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-width: 260px; padding: 28px 40px 22px; font-size: 96px; background: var(--paper); border: 0; cursor: pointer; box-shadow: inset -6px -6px 0 #d8ccb0, 0 0 0 5px var(--ink); }
+.me-card.armed:hover { background: #fff3a8; }
+.me-card.tried { opacity: .5; }
+.me-card.wiggle, .me-eblock.wiggle { animation: me-wiggle .4s ease-in-out; }
+@keyframes me-wiggle { 0%, 100% { transform: none; } 25% { transform: translateX(-7px) rotate(-2deg); } 75% { transform: translateX(7px) rotate(2deg); } }
+
+.me-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.me-line { padding: 14px 48px 8px; background: var(--paper); box-shadow: inset -6px -6px 0 #d8ccb0, 0 0 0 5px var(--ink); font-size: clamp(64px, 12vh, 104px); }
+.me-line.me-glow { animation: me-glow 1.6s ease-in-out infinite; }
+@keyframes me-glow { 0%, 100% { box-shadow: inset -6px -6px 0 #d8ccb0, 0 0 0 5px var(--ink), 0 0 0 5px rgba(255,210,58,0); } 50% { box-shadow: inset -6px -6px 0 #d8ccb0, 0 0 0 5px var(--ink), 0 0 22px 6px #ffd23a; } }
+.me-tag { min-height: 30px; font-size: 26px; font-weight: 700; color: #fff; text-shadow: 2px 2px 0 rgba(0,0,0,.45); }
+.me-controls { display: flex; gap: 28px; min-height: 84px; align-items: center; justify-content: center; }
+.me-controls:empty { display: none; }
+.me-eblock { display: flex; align-items: center; gap: 12px; padding: 2px 26px; font-size: 56px; background: #b48cf0; color: #fff; box-shadow: inset -6px -6px 0 #7d52c4, inset 4px 4px 0 #d9c4fa, 0 0 0 4px var(--ink); }
+.me-eblock .me-sign { font-size: .7em; }
+.me-eblock .me-e { color: #fff; }
+.me-eblock.armed { animation: me-pulse 1.4s ease-in-out infinite; cursor: pointer; }
+@keyframes me-pulse { 0%, 100% { filter: none; } 50% { filter: drop-shadow(0 0 14px #ffd23a); } }
+
+/* After the tap: the E slides in (or the word pops), the vowel flashes in its new colour. */
+.me-word.me-added .me-e { animation: me-slide .6s ease-out; }
+.me-word.me-added .me-v, .me-word.me-removed .me-v { animation: me-flash .8s ease-out; }
+.me-word.me-removed { animation: me-pop .5s ease-out; }
+@keyframes me-slide { 0% { transform: translateX(160px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes me-flash { 0% { transform: scale(1.5); filter: drop-shadow(0 0 14px #ffd23a); } 100% { transform: none; filter: none; } }
+@keyframes me-pop { 0% { transform: scale(.9); } 100% { transform: none; } }
+
+/* The finished sentence: CAP + E = CAPE. */
+.me-expr { position: relative; display: none; align-items: center; justify-content: center; gap: .35em; min-height: 74px; padding: 2px 28px; font-size: 56px; font-weight: 700; }
+.me-expr.sentence { display: flex; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 6px var(--ink), inset 0 0 0 5px #d8ccb0; }
+.me-op { color: var(--ink); }
