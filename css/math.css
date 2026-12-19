@@ -1,0 +1,71 @@
+/* Minecart Math (screens/math.js): rail track 0..20, blocks, big expression/sentence. No red, no timers on screen. */
+.mm-prompt { min-height: 64px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 30px; font-weight: 700; text-shadow: 2px 2px 0 rgba(0,0,0,.45); text-align: center; }
+.mm-next { font-size: 30px; padding: 6px 44px; }
+
+/* Blocks: a full row of 10 is "a ten" (blue); loose ones are orange; ghost slots show what is left to fill. */
+.mm-blocks { display: flex; align-items: flex-end; justify-content: center; gap: 30px; min-height: 62px; }
+.mm-group { display: flex; flex-wrap: wrap; gap: 3px; align-content: flex-start; padding: 4px; border-radius: 4px; }
+.mm-group.mm-k-pile, .mm-group.mm-k-ten, .mm-group.mm-k-frame { width: calc(10 * 29px - 3px + 8px); }
+.mm-group.mm-k-ones { width: calc(5 * 29px - 3px + 8px); }
+.mm-group.mm-k-frame { box-shadow: 0 0 0 3px rgba(255,255,255,.7); }
+.mm-block { width: 26px; height: 26px; background: #f08a24; box-shadow: inset -4px -4px 0 #b8631a, inset 3px 3px 0 #f8b667, 0 0 0 2px var(--ink); }
+.mm-group.mm-k-ten .mm-block, .mm-group.mm-k-pile .mm-block:nth-child(-n+10) { background: #3a6fd8; box-shadow: inset -4px -4px 0 #2646a0, inset 3px 3px 0 #7da6f0, 0 0 0 2px var(--ink); }
+.mm-block.ghost { background: transparent; box-shadow: 0 0 0 2px rgba(255,255,255,.75); border: 2px dashed rgba(255,255,255,.9); box-sizing: border-box; }
+.mm-group.split, .mm-group.joined, .mm-group.swapped { animation: mm-pop .55s ease-out; }
+@keyframes mm-pop { 0% { transform: translateY(-14px) scale(.8); opacity: .4; } 100% { transform: none; opacity: 1; } }
+
+/* Expression "14 + 2" and, at the end, the full sentence in big type. */
+.mm-expr { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: .35em; min-height: 74px; padding: 2px 28px; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 6px var(--ink), inset 0 0 0 5px #d8ccb0; font-size: 56px; font-weight: 700; line-height: 1.15; max-width: 100%; }
+.mm-expr.sentence { font-size: 64px; padding: 2px 20px; }
+.mm-seg { white-space: nowrap; }
+.mm-ex-n { font: inherit; color: inherit; background: none; border: 0; padding: 0 8px; pointer-events: none; }
+.mm-ex-n.armed { pointer-events: auto; cursor: pointer; background: #fff3a8; box-shadow: 0 0 0 4px #ffd23a; animation: mm-glow 1.6s ease-in-out infinite; }
+.mm-ex-n.swapped { animation: mm-pop .55s ease-out; }
+.mm-line.swapped { display: inline-block; animation: mm-pop .55s ease-out; }
+
+/* The rail: lane (station flag, rail bar, cart) over a row of ties with a big tappable number on each. */
+.mm-track { position: relative; width: min(100%, 1120px); }
+.mm-lane { position: relative; height: 96px; }
+.mm-rail { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--stone-d); box-shadow: 0 0 0 2px var(--ink); }
+.mm-station-flag { position: absolute; top: 0; transform: translateX(-50%); background: #f5d33a; color: var(--ink); font-size: 20px; font-weight: 700; padding: 0 12px; box-shadow: 0 0 0 3px var(--ink); white-space: nowrap; z-index: 1; }
+.mm-station-flag::after { content: ""; position: absolute; left: 50%; top: 100%; width: 4px; height: 66px; margin-left: -2px; background: var(--ink); }
+.mm-cart { position: absolute; bottom: 4px; transform: translateX(-50%); z-index: 2; background: none; border: 0; padding: 0; cursor: default; pointer-events: none; line-height: 0; transition: left .7s ease-in-out; }
+.mm-cart.armed { pointer-events: auto; cursor: pointer; animation: mm-glow 1.6s ease-in-out infinite; }
+.mm-cart.hop { transition-duration: .3s; animation: mm-hop .3s ease-out; }
+@keyframes mm-hop { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-22px); } }
+@keyframes mm-glow { 0%, 100% { filter: drop-shadow(0 0 0 #ffd23a); } 50% { filter: drop-shadow(0 0 8px #ffd23a); } }
+.mm-cells { display: grid; grid-template-columns: repeat(21, 1fr); }
+.mm-cell { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.mm-tie { width: 70%; height: 10px; background: var(--tex-planks, #a67c52); background-color: #a67c52; box-shadow: 0 0 0 2px var(--ink); margin-bottom: 4px; }
+/* Two-digit numbers must not run together ("121314"): gap between boxes, size scaled to the 21 columns. */
+.mm-n { width: calc(100% - 6px); margin: 0 3px; padding: 2px 0; font-size: clamp(24px, 2.7vw, 34px); letter-spacing: 0; font-weight: 700; line-height: 1.15; color: var(--ink); background: var(--paper); border: 0; box-shadow: inset -3px -3px 0 #d8ccb0, 0 0 0 2px var(--ink); cursor: pointer; }
+.mm-cell.station .mm-n { background: #f5d33a; box-shadow: inset -3px -3px 0 #c99a14, 0 0 0 2px var(--ink); }
+.mm-n.armed:hover { background: #fff3a8; }
+.mm-n.tried { opacity: .5; }
+.mm-group.armed { cursor: pointer; box-shadow: 0 0 0 4px #ffd23a; animation: mm-glow 1.6s ease-in-out infinite; }
+.mm-tray { min-height: 44px; }
+
+/* Level 5 (greater or less): compact base-ten rods, "a [?] b" with sign buttons, a 0..100 rail with two carts. */
+.mm-group.mm-k-compare { display: flex; flex-wrap: nowrap; align-items: flex-end; gap: 10px; min-width: 60px; min-height: 52px; padding: 4px 8px; }
+.mm-rods { display: flex; gap: 3px; align-items: flex-end; }
+.mm-rod { width: 11px; height: 48px; background: #3a6fd8; box-shadow: inset -3px 0 0 #2646a0, inset 2px 0 0 #7da6f0, 0 0 0 2px var(--ink); }
+.mm-ones { display: grid; grid-template-columns: repeat(3, 14px); gap: 3px; align-content: end; }
+.mm-block.mm-one { width: 14px; height: 14px; box-shadow: inset -2px -2px 0 #b8631a, inset 2px 2px 0 #f8b667, 0 0 0 2px var(--ink); }
+.mm-blocks .mm-group.mm-k-compare + .mm-group.mm-k-compare { margin-left: 24px; }
+.mm-group.swapped { animation: mm-pop .55s ease-out; }
+.mm-sign-slot { display: inline-flex; align-items: center; gap: 10px; min-width: 1.2em; justify-content: center; color: #9a8f78; }
+.mm-sign-slot.open { color: var(--ink); }
+.mm-sign { font: inherit; font-size: 48px; line-height: 1; width: 72px; padding: 0 0 4px; color: var(--ink); background: #f5d33a; border: 0; cursor: pointer; box-shadow: inset -4px -4px 0 #c99a14, 0 0 0 3px var(--ink); }
+.mm-sign.armed:hover { background: #fff3a8; }
+.mm-sign.tried { opacity: .5; }
+.mm-words { flex-basis: 100%; text-align: center; font-size: 32px; line-height: 1.1; }
+.mm-track5 { padding: 0 28px; box-sizing: border-box; }
+.mm-rails5 { position: relative; }
+.mm-lane5 { height: 50px; }
+.mm-cart5 { display: flex; flex-direction: column; align-items: center; line-height: 1; left: 0; }
+.mm-cart-n { font-size: 16px; font-weight: 700; color: var(--ink); background: var(--paper); padding: 0 6px; box-shadow: 0 0 0 2px var(--ink); margin-bottom: 2px; }
+.mm-cart5 .sprite { display: block; }
+.mm-ticks5 { position: relative; height: 34px; }
+.mm-tick5 { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.mm-tick5-mark { width: 4px; height: 10px; background: #a67c52; box-shadow: 0 0 0 2px var(--ink); margin-bottom: 4px; }
+.mm-tick5 span { font-size: 18px; font-weight: 700; color: #fff; text-shadow: 2px 2px 0 rgba(0,0,0,.45); }
